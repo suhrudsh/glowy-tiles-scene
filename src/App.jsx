@@ -8,7 +8,7 @@ import { useRenderPipeline } from "@react-three/tsl";
 function PostProcessingEffects() {
   useRenderPipeline(({ renderPipeline, passes }) => {
     const sceneColor = passes.scenePass.getTextureNode("output"); // Chain TSL post-processing nodes
-    const bloomPass = bloom(sceneColor, 1.5, 0.4, 0.85);
+    const bloomPass = bloom(sceneColor, 0.5, 0.2, 0.85);
     renderPipeline.outputNode = sceneColor.add(bloomPass);
   });
   return null;
